@@ -9,7 +9,7 @@
 #include "include/PythonKlass.h"
 #endif
 #include "BlueVariable.h"
-#include <CcpLog.h>
+#include <CCPLog.h>
 
 Copier::Copier()
 :	m_override( nullptr ),
