@@ -477,7 +477,7 @@ bool BLUEIMPORT BlueExtractArgumentImpl( PyObject* argument, size_t& result, uns
 }
 #endif
 
-#ifdef _MSC_VER
+#if _MSC_VER
 bool BLUEIMPORT BlueExtractArgumentImpl( PyObject* argument, unsigned long& result, unsigned int argID, std::false_type isBlueType )
 {
 	if( PyLong_Check(argument) )
@@ -495,10 +495,10 @@ bool BLUEIMPORT BlueExtractArgumentImpl( PyObject* argument, unsigned long& resu
 
 	return true;
 }
-// bionic spells int64_t as long on 64-bit Android, so a separate long specialisation is a
-// redefinition of the int64_t one. Apple uses long long and Windows keeps long at 32 bits,
-// and 32-bit Android needs it too -- so only arm64 Android is excluded here.
-#elif !( defined(__ANDROID__) && defined(__LP64__) )
+// 64-bit Linux and 64-bit Android spell int64_t as long, so a separate long specialisation is
+// a redefinition of the int64_t one. Apple uses long long and Windows keeps long at 32 bits,
+// and 32-bit Android needs it too -- so only LP64 Linux and Android are excluded here.
+#elif !( defined(__linux__) && defined(__LP64__) )
 bool BLUEIMPORT BlueExtractArgumentImpl( PyObject* argument, long& result, unsigned int argID, std::false_type isBlueType )
 {
     if( PyLong_Check(argument) )
