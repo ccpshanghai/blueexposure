@@ -31,8 +31,8 @@ if (CMAKE_IMPORT_LIBRARY_SUFFIX)
         PROPERTIES
             ENVIRONMENT "PYTHON_PREFIX=$<TARGET_FILE_DIR:Python3::Interpreter>"
     )
-elseif(APPLE)
-   # Python distributions on macOS have a different layout than on Windows, so the prefix passed to the test suite is different
+elseif(APPLE OR LINUX)
+   # Python distributions on macOS and Linux have a different layout than on Windows, so the prefix passed to the test suite is different
     gtest_discover_tests(
             BlueExposureCppUnitTests
             PROPERTIES
